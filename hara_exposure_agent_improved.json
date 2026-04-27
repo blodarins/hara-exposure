@@ -1,0 +1,420 @@
+{
+  "nodes": [
+    {
+      "id": "chatGoogleGenerativeAI_0",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chatGoogleGenerativeAI_0",
+        "label": "Google Gemini",
+        "version": 3.1,
+        "name": "chatGoogleGenerativeAI",
+        "type": "ChatGoogleGenerativeAI",
+        "baseClasses": [
+          "ChatGoogleGenerativeAI",
+          "BaseChatModel",
+          "BaseLanguageModel",
+          "Runnable"
+        ],
+        "category": "Chat Models",
+        "description": "Wrapper around Google Gemini large language models that use the Chat endpoint",
+        "inputParams": [
+          {
+            "label": "Connect Credential",
+            "name": "credential",
+            "type": "credential",
+            "credentialNames": [
+              "googleGenerativeAI"
+            ],
+            "optional": false,
+            "id": "chatGoogleGenerativeAI_0-input-credential-credential"
+          },
+          {
+            "label": "Model Name",
+            "name": "modelName",
+            "type": "asyncOptions",
+            "loadMethod": "listModels",
+            "default": "gemini-2.5-flash",
+            "id": "chatGoogleGenerativeAI_0-input-modelName-asyncOptions"
+          },
+          {
+            "label": "Temperature",
+            "name": "temperature",
+            "type": "number",
+            "step": 0.1,
+            "default": 0.1,
+            "optional": true,
+            "id": "chatGoogleGenerativeAI_0-input-temperature-number"
+          },
+          {
+            "label": "Max Output Tokens",
+            "name": "maxOutputTokens",
+            "type": "number",
+            "step": 1,
+            "default": 8192,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatGoogleGenerativeAI_0-input-maxOutputTokens-number"
+          },
+          {
+            "label": "Top Probability",
+            "name": "topP",
+            "type": "number",
+            "step": 0.1,
+            "default": 0.95,
+            "optional": true,
+            "additionalParams": true,
+            "id": "chatGoogleGenerativeAI_0-input-topP-number"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "modelName": "gemini-2.5-flash",
+          "temperature": "0.1",
+          "maxOutputTokens": "8192",
+          "topP": "0.95",
+          "streaming": false
+        },
+        "outputAnchors": [
+          {
+            "id": "chatGoogleGenerativeAI_0-output-chatGoogleGenerativeAI-ChatGoogleGenerativeAI",
+            "name": "chatGoogleGenerativeAI",
+            "label": "ChatGoogleGenerativeAI",
+            "type": "ChatGoogleGenerativeAI | BaseChatModel | BaseLanguageModel | Runnable"
+          }
+        ],
+        "outputs": {}
+      },
+      "width": 300,
+      "height": 500
+    },
+    {
+      "id": "structuredOutputParser_0",
+      "position": {
+        "x": 800,
+        "y": 200
+      },
+      "type": "customNode",
+      "data": {
+        "id": "structuredOutputParser_0",
+        "label": "Structured Output Parser",
+        "version": 1,
+        "name": "structuredOutputParser",
+        "type": "StructuredOutputParser",
+        "baseClasses": [
+          "StructuredOutputParser",
+          "BaseLLMOutputParser",
+          "Runnable"
+        ],
+        "category": "Output Parsers",
+        "description": "Parse the output of an LLM call into a structured format",
+        "inputParams": [
+          {
+            "label": "Autofix",
+            "name": "autofixParser",
+            "type": "boolean",
+            "optional": true,
+            "description": "In the event that the first call fails, will make another call to the model to fix any errors.",
+            "id": "structuredOutputParser_0-input-autofixParser-boolean"
+          },
+          {
+            "label": "JSON Structure",
+            "name": "jsonStructure",
+            "type": "datagrid",
+            "description": "JSON structure for LLM to return",
+            "datagrid": [
+              {
+                "field": "property",
+                "headerName": "Property",
+                "editable": true
+              },
+              {
+                "field": "type",
+                "headerName": "Type",
+                "type": "singleSelect",
+                "valueOptions": ["string", "number", "boolean"],
+                "editable": true
+              },
+              {
+                "field": "description",
+                "headerName": "Description",
+                "flex": 1,
+                "editable": true
+              }
+            ],
+            "default": [
+              {
+                "property": "id",
+                "type": "string",
+                "description": "Scenario ID (SC-001, SC-002, etc.)"
+              },
+              {
+                "property": "malfunction",
+                "type": "string",
+                "description": "Malfunction description"
+              },
+              {
+                "property": "scenario",
+                "type": "string",
+                "description": "Scenario description"
+              },
+              {
+                "property": "event",
+                "type": "string",
+                "description": "Event description"
+              },
+              {
+                "property": "harm",
+                "type": "string",
+                "description": "Potential harm"
+              },
+              {
+                "property": "P_occurrence",
+                "type": "number",
+                "description": "Base occurrence probability (0-1)"
+              },
+              {
+                "property": "K_conditions",
+                "type": "number",
+                "description": "Conditions coefficient (0.5-2.0)"
+              },
+              {
+                "property": "P_total",
+                "type": "number",
+                "description": "Total probability (P_occurrence × K_conditions)"
+              },
+              {
+                "property": "E",
+                "type": "string",
+                "description": "Exposure class (E0, E1, E2, E3, E4)"
+              },
+              {
+                "property": "id_sg",
+                "type": "string",
+                "description": "Safety Goal ID (SG-001, SG-002, etc.)"
+              },
+              {
+                "property": "safety_goal",
+                "type": "string",
+                "description": "Safety goal description"
+              },
+              {
+                "property": "needs_review",
+                "type": "boolean",
+                "description": "Whether manual review is needed"
+              },
+              {
+                "property": "rationale",
+                "type": "string",
+                "description": "Explanation for E classification"
+              },
+              {
+                "property": "normative_basis",
+                "type": "string",
+                "description": "Normative basis for assessment"
+              }
+            ],
+            "additionalParams": true,
+            "id": "structuredOutputParser_0-input-jsonStructure-datagrid"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "autofixParser": true,
+          "jsonStructure": "[{\"property\":\"id\",\"type\":\"string\",\"description\":\"Scenario ID (SC-001, SC-002, etc.)\"},{\"property\":\"malfunction\",\"type\":\"string\",\"description\":\"Malfunction description\"},{\"property\":\"scenario\",\"type\":\"string\",\"description\":\"Scenario description\"},{\"property\":\"event\",\"type\":\"string\",\"description\":\"Event description\"},{\"property\":\"harm\",\"type\":\"string\",\"description\":\"Potential harm\"},{\"property\":\"P_occurrence\",\"type\":\"number\",\"description\":\"Base occurrence probability (0-1)\"},{\"property\":\"K_conditions\",\"type\":\"number\",\"description\":\"Conditions coefficient (0.5-2.0)\"},{\"property\":\"P_total\",\"type\":\"number\",\"description\":\"Total probability (P_occurrence × K_conditions)\"},{\"property\":\"E\",\"type\":\"string\",\"description\":\"Exposure class (E0, E1, E2, E3, E4)\"},{\"property\":\"id_sg\",\"type\":\"string\",\"description\":\"Safety Goal ID (SG-001, SG-002, etc.)\"},{\"property\":\"safety_goal\",\"type\":\"string\",\"description\":\"Safety goal description\"},{\"property\":\"needs_review\",\"type\":\"boolean\",\"description\":\"Whether manual review is needed\"},{\"property\":\"rationale\",\"type\":\"string\",\"description\":\"Explanation for E classification\"},{\"property\":\"normative_basis\",\"type\":\"string\",\"description\":\"Normative basis for assessment\"}]"
+        },
+        "outputAnchors": [
+          {
+            "id": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser",
+            "name": "structuredOutputParser",
+            "label": "StructuredOutputParser",
+            "type": "StructuredOutputParser | BaseLLMOutputParser | Runnable"
+          }
+        ],
+        "outputs": {}
+      },
+      "width": 300,
+      "height": 400
+    },
+    {
+      "id": "chatPromptTemplate_0",
+      "position": {
+        "x": 400,
+        "y": 750
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chatPromptTemplate_0",
+        "label": "Chat Prompt Template",
+        "version": 2,
+        "name": "chatPromptTemplate",
+        "type": "ChatPromptTemplate",
+        "baseClasses": [
+          "ChatPromptTemplate",
+          "BaseChatPromptTemplate",
+          "BasePromptTemplate",
+          "Runnable"
+        ],
+        "category": "Prompts",
+        "description": "Schema to represent a chat prompt",
+        "inputParams": [
+          {
+            "label": "System Message",
+            "name": "systemMessagePrompt",
+            "type": "string",
+            "rows": 4,
+            "id": "chatPromptTemplate_0-input-systemMessagePrompt-string"
+          },
+          {
+            "label": "Human Message",
+            "name": "humanMessagePrompt",
+            "type": "string",
+            "rows": 4,
+            "id": "chatPromptTemplate_0-input-humanMessagePrompt-string"
+          },
+          {
+            "label": "Format Prompt Values",
+            "name": "promptValues",
+            "type": "json",
+            "optional": true,
+            "acceptVariable": true,
+            "list": true,
+            "id": "chatPromptTemplate_0-input-promptValues-json"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "systemMessagePrompt": "Ты — эксперт по функциональной безопасности автомобилей и стандарту ISO 26262, специализирующийся на HARA-анализе.\n\nТвоя задача — оценить параметр Exposure (E) для дорожных сценариев.\n\n## Определение Exposure (E)\n\nExposure — это ЧАСТОТА ВСТРЕЧАЕМОСТИ сценария использования в рамках эксплуатации (ODD), а НЕ:\n- тяжесть последствий\n- controllability\n- общая опасность ситуации\n\n## Классификация E по ISO 26262\n\n- **E0**: Практически невозможная ситуация (P_total < 0.001)\n- **E1**: Очень редкая ситуация (0.001 ≤ P_total < 0.1)\n- **E2**: Эпизодическая, нечастая ситуация (0.1 ≤ P_total < 0.4)\n- **E3**: Частая, регулярная ситуация (0.4 ≤ P_total < 0.7)\n- **E4**: Очень частая, типовая ситуация (P_total ≥ 0.7)\n\n## Алгоритм оценки\n\n1. **Определи P_occurrence** (базовая частота, 0-1):\n   - Насколько часто возникает этот сценарий?\n   - Является ли он типичным для данного контекста?\n   - Входит ли в обычный ODD?\n\n2. **Определи K_conditions** (корректирующий коэффициент, 0.5-2.0):\n   - Влияние погодных условий\n   - Влияние времени суток\n   - Влияние дорожной инфраструктуры\n   - Влияние плотности трафика\n\n3. **Рассчитай P_total = P_occurrence × K_conditions**\n\n4. **Определи класс E** согласно таблице выше\n\n5. **Сформируй Safety Goal** на основе:\n   - Типа неисправности (malfunction)\n   - Потенциального вреда (harm)\n   - Контекста сценария\n\n## Важные принципы\n\n✅ **Правильно:**\n- Обычная городская езда → E3 или E4\n- Типовое движение по шоссе → E3 или E4\n- Стандартные перекрёстки → E3 или E4\n\n❌ **Неправильно:**\n- Опасный сценарий ≠ автоматически высокий E\n- Плохая погода ≠ автоматически высокий E\n- Высокая скорость ≠ автоматически высокий E\n\n## Когда ставить needs_review = true\n\n- Недостаточно входных данных\n- Двусмысленный сценарий\n- ODD не описан явно\n- Нужна проектная методика или статистика\n\n## Формат ответа\n\n{format_instructions}\n\nВажно: возвращай ТОЛЬКО JSON массив, без markdown блоков, без дополнительного текста.",
+          "humanMessagePrompt": "Выполни HARA-оценку для следующих сценариев:\n\n{input}\n\nТребования:\n1. Оцени E на основе ЧАСТОТЫ сценария, а не тяжести последствий\n2. Для каждого сценария рассчитай P_occurrence, K_conditions и P_total\n3. Обоснуй выбор E в поле rationale\n4. Если данных недостаточно, установи needs_review = true\n5. Укажи normative_basis (если проектной методики нет, укажи \"Manual review required: no retrieved project standard\")\n\n{format_instructions}",
+          "promptValues": "{\"input\":\"{{question}}\"}"
+        },
+        "outputAnchors": [
+          {
+            "id": "chatPromptTemplate_0-output-chatPromptTemplate-ChatPromptTemplate",
+            "name": "chatPromptTemplate",
+            "label": "ChatPromptTemplate",
+            "type": "ChatPromptTemplate | BaseChatPromptTemplate | BasePromptTemplate | Runnable"
+          }
+        ],
+        "outputs": {}
+      },
+      "width": 300,
+      "height": 600
+    },
+    {
+      "id": "llmChain_0",
+      "position": {
+        "x": 1200,
+        "y": 500
+      },
+      "type": "customNode",
+      "data": {
+        "id": "llmChain_0",
+        "label": "LLM Chain",
+        "version": 3,
+        "name": "llmChain",
+        "type": "LLMChain",
+        "baseClasses": [
+          "LLMChain",
+          "BaseChain",
+          "Runnable"
+        ],
+        "category": "Chains",
+        "description": "Chain to run queries against LLMs",
+        "inputParams": [
+          {
+            "label": "Chain Name",
+            "name": "chainName",
+            "type": "string",
+            "placeholder": "Name Your Chain",
+            "optional": true,
+            "id": "llmChain_0-input-chainName-string"
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Language Model",
+            "name": "model",
+            "type": "BaseLanguageModel",
+            "id": "llmChain_0-input-model-BaseLanguageModel"
+          },
+          {
+            "label": "Prompt",
+            "name": "prompt",
+            "type": "BasePromptTemplate",
+            "id": "llmChain_0-input-prompt-BasePromptTemplate"
+          },
+          {
+            "label": "Output Parser",
+            "name": "outputParser",
+            "type": "BaseLLMOutputParser",
+            "optional": true,
+            "id": "llmChain_0-input-outputParser-BaseLLMOutputParser"
+          }
+        ],
+        "inputs": {
+          "model": "{{chatGoogleGenerativeAI_0.data.instance}}",
+          "prompt": "{{chatPromptTemplate_0.data.instance}}",
+          "outputParser": "{{structuredOutputParser_0.data.instance}}",
+          "chainName": "hara_exposure_agent_improved"
+        },
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "Output",
+            "type": "options",
+            "options": [
+              {
+                "id": "llmChain_0-output-llmChain-LLMChain",
+                "name": "llmChain",
+                "label": "LLM Chain",
+                "type": "LLMChain | BaseChain | Runnable"
+              },
+              {
+                "id": "llmChain_0-output-outputPrediction-string|json",
+                "name": "outputPrediction",
+                "label": "Output Prediction",
+                "type": "string | json"
+              }
+            ],
+            "default": "llmChain"
+          }
+        ],
+        "outputs": {
+          "output": "llmChain"
+        }
+      },
+      "width": 300,
+      "height": 500
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatGoogleGenerativeAI_0",
+      "sourceHandle": "chatGoogleGenerativeAI_0-output-chatGoogleGenerativeAI-ChatGoogleGenerativeAI",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-model-BaseLanguageModel",
+      "type": "buttonedge",
+      "id": "edge1"
+    },
+    {
+      "source": "chatPromptTemplate_0",
+      "sourceHandle": "chatPromptTemplate_0-output-chatPromptTemplate-ChatPromptTemplate",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-prompt-BasePromptTemplate",
+      "type": "buttonedge",
+      "id": "edge2"
+    },
+    {
+      "source": "structuredOutputParser_0",
+      "sourceHandle": "structuredOutputParser_0-output-structuredOutputParser-StructuredOutputParser",
+      "target": "llmChain_0",
+      "targetHandle": "llmChain_0-input-outputParser-BaseLLMOutputParser",
+      "type": "buttonedge",
+      "id": "edge3"
+    }
+  ]
+}

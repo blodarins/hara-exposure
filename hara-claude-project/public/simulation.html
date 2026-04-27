@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulation · HARA Analysis System</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="container top-header-inner">
+        <div class="branding">
+          <div class="brand-logos">
+            <img class="gerb" src="/assets/gerb.png" alt="Герб РТУ МИРЭА" />
+            <img class="inst" src="/assets/institute.png" alt="Эмблема института искусственного интеллекта" />
+          </div>
+          <div class="brand-copy">
+            <h1 class="brand-title">HARA Analysis System</h1>
+            <p class="brand-subtitle">Simulation Lab для последнего набора сценариев.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a href="/" class="btn secondary">Вернуться к workspace</a>
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Сменить тему"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="container">
+        <section class="sim-layout">
+          <aside class="stack">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Выбор сценария</h2>
+                  <p class="panel-subtitle">Используются результаты последнего расчёта с главной страницы.</p>
+                </div>
+              </div>
+              <select id="scenarioSelect"></select>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2 class="panel-title">Параметры</h2></div></div>
+              <div class="meta-grid">
+                <div class="meta-card"><strong>Тип дороги</strong><span id="detailRoad">—</span></div>
+                <div class="meta-card"><strong>Покрытие</strong><span id="detailSurface">—</span></div>
+                <div class="meta-card"><strong>Видимость</strong><span id="detailVisibility">—</span></div>
+                <div class="meta-card"><strong>Плотность трафика</strong><span id="detailTraffic">—</span></div>
+                <div class="meta-card"><strong>Скорость</strong><span id="detailSpeed">—</span></div>
+                <div class="meta-card"><strong>Оценка E</strong><span id="detailE">—</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><div><h2 class="panel-title">Принципы визуализации</h2></div></div>
+              <div class="info-list">
+                <div class="info-row"><span class="muted">Синяя машина</span><strong>исследуемый сценарий</strong></div>
+                <div class="info-row"><span class="muted">Красная машина</span><strong>конфликтный участник</strong></div>
+                <div class="info-row"><span class="muted">Белые частицы</span><strong>дождь или снег</strong></div>
+                <div class="info-row"><span class="muted">Дымка</span><strong>туман / плохая видимость</strong></div>
+              </div>
+              <div class="footer-note">При критическом сближении участники останавливаются, а сцена помечает конфликт или столкновение. Это сделано, чтобы визуализация была понятнее и не выглядела как «проезд насквозь».</div>
+            </section>
+          </aside>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Сцена</h2>
+                <p class="panel-subtitle">Наглядная имитация дорожного сценария с погодой, видимостью и конфликтным участником.</p>
+              </div>
+              <div class="actions">
+                <button id="playBtn" class="btn" type="button">Старт</button>
+                <button id="resetBtn" class="btn secondary" type="button">Сброс</button>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="simCanvas" width="1100" height="640"></canvas>
+            </div>
+            <div id="eventBanner" class="event-banner">Сцена загружена. Нажми «Старт», чтобы запустить симуляцию.</div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/simulation.js"></script>
+</body>
+</html>
